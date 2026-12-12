@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasaval - Informe de valoración</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318372e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'%3ETV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TV</div>
+        <div><strong>Tasaval</strong><span>Valoraciones</span></div>
+      </div>
+      <button class="new-report" id="newReport"><span>＋</span> Nueva valoración</button>
+      <nav class="nav">
+        <button class="nav-item active" data-view="editor"><span class="nav-icon">▦</span> Informe</button>
+        <button class="nav-item" data-view="properties"><span class="nav-icon">⌂</span> Propiedades</button>
+        <button class="nav-item" data-view="comparables"><span class="nav-icon">≡</span> Comparables</button>
+        <button class="nav-item" data-view="documents"><span class="nav-icon">◫</span> Documentos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item"><span class="nav-icon">⚙</span> Configuración</button>
+        <div class="profile">
+          <div class="avatar">AM</div>
+          <div><strong>Alberto Martín</strong><span>Arquitecto técnico</span></div>
+          <span class="chevron">⌄</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="breadcrumbs">Informes <span>/</span> <strong>Informe #TV-2026-024</strong></div>
+          <h1>Informe de valoración</h1>
+        </div>
+        <div class="actions">
+          <button class="icon-button" id="saveButton" title="Guardar">⌑</button>
+          <button class="secondary-button" id="previewButton">Vista previa</button>
+          <button class="primary-button" id="pdfButton">↓ Exportar PDF</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="steps">
+          <button class="step active" data-section="datos">
+            <span class="step-number">1</span><span><strong>Datos generales</strong><small>Identificación del inmueble</small></span>
+          </button>
+          <button class="step" data-section="descripcion">
+            <span class="step-number">2</span><span><strong>Descripción</strong><small>Características y estado</small></span>
+          </button>
+          <button class="step" data-section="comparables">
+            <span class="step-number">3</span><span><strong>Comparables</strong><small>Mercado y homogeneización</small></span>
+          </button>
+          <button class="step" data-section="valoracion">
+            <span class="step-number">4</span><span><strong>Valoración</strong><small>Métodos y conclusión</small></span>
+          </button>
+          <button class="step" data-section="documentacion">
+            <span class="step-number">5</span><span><strong>Documentación</strong><small>Anexos y adjuntos</small></span>
+          </button>
+          <div class="progress-card">
+            <div class="progress-head"><span>Progreso del informe</span><strong id="progressValue">40%</strong></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+        </aside>
+
+        <form class="form-panel" id="reportForm">
+          <section id="datos" class="form-section active-section">
+            <div class="section-heading">
+              <div><span class="eyebrow">Paso 1 de 5</span><h2>Datos generales</h2></div>
+              <span class="status">● Borrador</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field wide"><span>Referencia del informe</span><input id="reference" value="TV-2026-024"></label>
+              <label class="field"><span>Fecha de valoración</span><input id="valuationDate" type="date" value="2026-12-12"></label>
+              <label class="field"><span>Fecha de inspección</span><input id="inspectionDate" type="date" value="2026-12-10"></label>
+              <label class="field wide"><span>Tipo de inmueble</span><select id="propertyType"><option>Vivienda</option><option>Local comercial</option><option>Oficina</option><option>Nave industrial</option><option>Solar</option></select></label>
+              <label class="field wide"><span>Dirección completa</span><input id="address" value="Calle Velázquez 114, 28006 Madrid"></label>
+              <label class="field"><span>Municipio</span><input id="municipality" value="Madrid"></label>
+              <label class="field"><span>Código postal</span><input id="postalCode" value="28006"></label>
+              <label class="field"><span>Título de propiedad</span><select id="ownership"><option>Propiedad plena</option><option>Usufructo</option><option>Nuda propiedad</option></select></label>
+              <label class="field"><span>Fin del encargo</span><select id="purpose"><option>Hipotecario</option><option>Compra-venta</option><option>Contencioso</option><option>Fiscal</option><option>Seguro</option></select></label>
+            </div>
+
+            <div class="card-section">
+              <h3>Descripción física</h3>
+              <div class="form-grid">
+                <label class="field"><span>Superficie construida (m²)</span><input id="builtArea" type="number" value="118"></label>
+                <label class="field"><span>Superficie útil (m²)</span><input id="usefulArea" type="number" value="102"></label>
+                <label class="field"><span>Año de construcción</span><input id="yearBuilt" type="number" value="1986"></label>
+                <label class="field"><span>Planta</span><input id="floor" value="4ª"></label>
+              </div>
+            </div>
+          </section>
+
+          <section id="descripcion" class="form-section">
+            <div class="section-heading"><div><span class="eyebrow">Paso 2 de 5</span><h2>Descripción del inmueble</h2></div></div>
+            <div class="form-grid">
+              <label class="field wide"><span>Estado de conservación</span><select id="condition"><option>Bueno</option><option>Muy bueno</option><option>Regular</option><option>Necesita reforma</option><option>Reformado</option></select></label>
+              <label class="field wide"><span>Descripción general</span><textarea id="description">Vivienda exterior situada en edificio residencial de buena calidad constructiva. Disposición funcional con salón, cocina independiente, tres dormitorios y dos baños.</textarea></label>
+              <label class="field"><span>Ascensor</span><select id="elevator"><option>Sí</option><option>No</option></select></label>
+              <label class="field"><span>Garaje</span><select id="garage"><option>No incluye</option><option>Una plaza</option><option>Dos plazas</option></select></label>
+            </div>
+          </section>
+
+          <section id="comparables" class="form-section">
+            <div class="section-heading"><div><span class="eyebrow">Paso 3 de 5</span><h2>Comparables</h2></div><button type="button" class="secondary-button" id="addComparable">＋ Añadir</button></div>
+            <div class="table-wrap">
+              <table id="comparablesTable">
+                <thead><tr><th>Dirección</th><th>Superficie</th><th>Precio</th><th>€/m²</th><th>Ajuste</th></tr></thead>
+                <tbody>
+                  <tr><td>Castelló 128</td><td>112 m²</td><td>1.120.000 €</td><td>10.000</td><td>-2%</td></tr>
+                  <tr><td>Goya 86</td><td>105 m²</td><td>1.050.000 €</td><td>10.000</td><td>+1%</td></tr>
+                  <tr><td>Núñez de Balboa 74</td><td>120 m²</td><td>1.248.000 €</td><td>10.400</td><td>-1%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="valoracion" class="form-section">
+            <div class="section-heading"><div><span class="eyebrow">Paso 4 de 5</span><h2>Valoración</h2></div></div>
+            <div class="form-grid valuation-grid">
+              <label class="field"><span>Precio unitario comparables (€/m²)</span><input id="unitPrice" type="number" value="10100"></label>
+              <label class="field"><span>Superficie de cálculo (m²)</span><input id="valuationArea" type="number" value="118"></label>
+              <label class="field"><span>Ajustes globales (€)</span><input id="adjustments" type="number" value="0"></label>
+              <label class="field result-field"><span>Valor de mercado estimado</span><input id="marketValue" value="1.191.800 €" readonly></label>
+            </div>
+            <label class="field wide"><span>Conclusión</span><textarea id="conclusion">De acuerdo con las características del inmueble, su estado de conservación y las referencias comparables disponibles en la zona, se estima un valor de mercado adecuado al propósito de la valoración.</textarea></label>
+          </section>
+
+          <section id="documentacion" class="form-section">
+            <div class="section-heading"><div><span class="eyebrow">Paso 5 de 5</span><h2>Documentación</h2></div></div>
+            <label class="upload-zone" for="fileInput">
+              <span class="upload-icon">⇧</span>
+              <strong>Arrastra documentos aquí</strong>
+              <small>o haz clic para seleccionar archivos · Máx. 20 MB</small>
+              <input id="fileInput" type="file" multiple>
+            </label>
+            <div id="fileList" class="file-list"></div>
+          </section>
+
+          <div class="form-footer">
+            <button type="button" class="secondary-button" id="backButton">← Anterior</button>
+            <button type="button" class="primary-button" id="nextButton">Guardar y continuar →</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="preview-overlay" id="previewOverlay" aria-hidden="true">
+    <div class="preview-toolbar"><strong>Vista previa del informe</strong><button id="closePreview">Cerrar ×</button></div>
+    <article class="report-preview" id="reportPreview"></article>
+  </div>
+  <div class="toast" id="toast">Informe guardado</div>
+  <script src="app.js"></script>
+</body>
+</html>
